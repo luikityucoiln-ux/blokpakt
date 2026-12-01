@@ -12,7 +12,7 @@ export default function LoginPage() {
   const [error, setError] = useState('');
 
   return <>
-    <Helmet><title>Log in — Blokpakt</title><meta name="robots" content="noindex, nofollow" /></Helmet>
+    <Helmet><title>Sign in — Blokpakt</title><meta name="robots" content="noindex, nofollow" /></Helmet>
     <main className="flex min-h-[75vh] items-center bg-muted/30 px-4 py-12 sm:py-20">
       <div className="mx-auto grid w-full max-w-5xl overflow-hidden rounded-3xl border border-border bg-card shadow-xl lg:grid-cols-2">
         <section className="relative order-2 overflow-hidden bg-primary p-8 text-primary-foreground sm:p-12 lg:order-1">
@@ -49,7 +49,7 @@ export default function LoginPage() {
             <p className="mt-3 text-xs text-muted-foreground">You are not signed in yet. Email delivery depends on the project's mail settings.</p>
             <button type="button" onClick={() => setSentTo('')} className="mt-6 w-full rounded-xl border border-border px-4 py-3 text-sm font-bold">Try again or use another email</button>
           </> : <>
-            <h2 className="text-2xl font-extrabold">Log in or get started</h2>
+            <h2 className="text-2xl font-extrabold">Sign in or get started</h2>
             <p className="mt-2 text-sm text-muted-foreground">We'll email you a sign-in link. On your first visit, an account is created through email verification.</p>
             <form className="mt-7 space-y-4" onSubmit={async (event) => {
               event.preventDefault();

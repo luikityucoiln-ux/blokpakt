@@ -36,6 +36,45 @@ revenue, or a guaranteed market size. The lesson from a small physical-product
 prototype is the process: observe, make, test, refine. Someone else's founder
 story and sales estimates are not Blokpakt's history.
 
+### How we intend to quote and take payment
+
+Blokpakt is not an hourly-billing service. The owner-approved direction is a
+quote for an agreed scope of home-service work, coordinated manually:
+
+1. A household submits a request. This is not quote acceptance or a confirmed
+   booking, and does not authorize a charge.
+2. An operator coordinates coverage, provider availability, included work,
+   exclusions, the total price, and the service date.
+3. The customer reviews and accepts the quote. The planned payment method is
+   Stripe, with full payment before service, after that manual agreement.
+4. Changes or extra work require a revised quote and explicit customer approval
+   before work or additional charges.
+
+Online payment and platform commission are required parts of the business model,
+not optional extras. The commission rate and allocation of payment-processing
+fees are still undecided; neither a 5% fee nor a split customer/provider fee has
+been approved.
+
+The owner has adopted a **10% neighborhood discount for eligible bookings**.
+Exact eligibility rules must be finalized before the offer launches. Do not
+assume that two requests automatically qualify. The discount is an approved
+pricing decision, not proof of improved provider income or platform profitability.
+
+**Required direction, not a live payment feature:** Stripe is not integrated or
+enabled for the pilot. Cancellation and refund rules remain undecided. Real
+payments must remain disabled until the owner approves those rules, commission
+and processing-fee allocation are settled, and the payment integration is
+implemented, configured, and tested. Do not infer a cancellation fee, refund
+guarantee, provider payout model, or permission to charge additional amounts
+from this plan. Illustrative commission minus card-processing fees is not net
+profit: other payment and operating costs still need to be accounted for.
+
+The public story explains the product; [AGENTS.md](./AGENTS.md) guides AI
+collaborators and [ROADMAP.md](./ROADMAP.md) records detailed product decisions.
+These are maintained rules, not immutable law or a guarantee against AI mistakes.
+Explicit owner decisions can change them; update the relevant documents, UI, and
+tests together, keeping current features separate from plans and open questions.
+
 For AI collaborators, read [AGENTS.md](./AGENTS.md) before proposing changes.
 Gemini CLI can import it through [GEMINI.md](./GEMINI.md); use `/memory show` to
 check loaded context. Other Gemini interfaces may need the story supplied
@@ -65,7 +104,7 @@ See [ROADMAP.md](./ROADMAP.md) for the approved scope and limitations.
 
 ### Email sign-in
 
-- The header's **Log in** button opens `/login` on desktop and mobile. Customers
+- The header's **Sign in** button opens `/login` on desktop and mobile. Customers
   can still explore and make demo bookings without signing in.
 - Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in local `.env` and in the
   deployment's build environment. Use only a publishable/anon key, never a
@@ -101,7 +140,19 @@ asset availability. Do not reset the database to address a frontend import error
 
 ### Management and feature-demand demo
 
-- `/our-story` uses the green/orange neighborhood illustration, story cards,
+- `/roadmap` is the public, manually maintained growth roadmap. Funding targets
+  appear above feature names, with unset amounts labeled explicitly. Revenue,
+  profit, and usage are not connected; missing data must not be shown as zero.
+  The starting stage describes implemented request tools, not verified deployment.
+  Future stages are directions, not automatic unlocks or delivery promises. Edit
+  the milestones in `src/pages/roadmap.tsx` after owner approval; no admin editor,
+  financial connection, or live progress measurement is provided.
+- The homepage's **Who it's for** cards separate homeowners from independent
+  providers. Homeowners go to the guarded `/request-service` pilot; providers go
+  to `/join`, explicitly labeled a demo, not live onboarding or guaranteed work.
+  These are navigation paths, not account roles or authorization.
+- The public **About Us** page keeps its existing `/our-story` URL so old links
+  remain valid. It uses the green/orange neighborhood illustration, story cards,
   and expandable Q&A. Illustrations describe the concept, not actual routes;
   pilot limitations remain visible alongside the product direction.
 - The demo dashboard has a green workspace header, wrapping section navigation,

@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router';
 import { Shield, Camera, Clock, ChevronRight, ArrowRight, LocateFixed } from 'lucide-react';
 import { home } from 'virtual:content';
 import FeatureInterestPanel from '../components/FeatureInterestPanel';
+import WhoItsFor from '../components/WhoItsFor';
 
 
 const fadeUp = {
@@ -330,6 +331,8 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <WhoItsFor />
 
         {/* ── VALUE PROPS ──────────────────────────────────────── */}
         <section className="bg-muted/30 py-14 lg:py-20">

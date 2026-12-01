@@ -16,17 +16,37 @@ const story = [
   {
     id: 'batching',
     question: 'How does neighborhood batching work?',
-    answer: 'Blokpakt is designed to group nearby service requests into dense neighborhood routes. Instead of driving across town for one appointment, providers can claim multiple jobs on the same block or street, park once, and work at several homes in a row.',
+    answer: 'Blokpakt is designed to group nearby service requests into dense neighborhood routes, so independent providers can work at several nearby homes instead of driving between scattered appointments. Our pricing direction includes a 10% neighborhood discount for eligible bookings. Exact eligibility rules are still being finalized before the offer launches; submitting two requests does not automatically unlock a discount.',
   },
   {
     id: 'provider-experience',
     question: 'What is the provider experience meant to be like?',
-    answer: 'The goal is a straightforward experience that lets independent providers focus on the work, not unnecessary coordination. Block claiming, job photos, and earnings screens are currently demo concepts. In the US pilot, an operator coordinates availability, quotes, and timing manually; no online payments or automatic dispatch are enabled.',
+    answer: 'The goal is a straightforward experience that lets independent providers focus on the work, not unnecessary coordination. Block claiming, job photos, and earnings screens are currently demo concepts. In the US pilot, an operator coordinates availability, quotes, and timing manually. Stripe online payment is planned, but not yet enabled; automatic dispatch is not enabled.',
   },
   {
     id: 'homeowners',
     question: 'What does this mean for homeowners?',
     answer: 'Homeowners can request routine services alongside nearby neighbors. By bringing jobs together in the same area, Blokpakt aims to make local property maintenance faster, more reliable, and more convenient for the community.',
+  },
+  {
+    id: 'quotes',
+    question: 'When is the price agreed?',
+    answer: 'Submitting a request is not accepting a quote or confirming a booking, and does not authorize a charge. Blokpakt is not an hourly-billing service. Our quote process is designed around an agreed scope of work: an operator coordinates provider availability, included work, exclusions, the total price, and the service date for the customer to review and accept.',
+  },
+  {
+    id: 'payments',
+    question: 'How will online payment work?',
+    answer: 'Stripe online payment is a required part of the Blokpakt model we are building. After the scope, total price, and date are agreed manually, the customer will accept the quote and pay in full before service. This is our planned flow, not a live payment feature. Real payments will remain disabled until cancellation and refund rules, platform commission, and processing-fee responsibility are settled and the payment integration is implemented and tested.',
+  },
+  {
+    id: 'platform-commission',
+    question: 'How will Blokpakt earn revenue?',
+    answer: 'Our model requires a platform commission on services paid for online. The commission rate and how payment-processing fees will be allocated are still being decided. Those details must be settled and disclosed before real payments launch. Illustrative pricing is not a promise of platform profit or provider earnings.',
+  },
+  {
+    id: 'changes',
+    question: 'What about changes, cancellations, or extra work?',
+    answer: 'Our planned process keeps changes coordinated by an operator. Changes and extra work require a revised quote and explicit customer approval before work or additional charges. Cancellation and refund rules are still being decided; we are not announcing a cancellation fee or refund promise, and those rules must be settled before real payments launch.',
   },
   {
     id: 'mission',
@@ -39,7 +59,7 @@ export default function OurStoryPage() {
   return (
     <>
       <Helmet>
-        <title>Our Story | Blokpakt</title>
+        <title>About Us | Blokpakt</title>
         <meta name="description" content="Learn why Blokpakt brings neighborhood property-maintenance jobs together to reduce contractor driving time and make local services easier." />
       </Helmet>
 
@@ -49,7 +69,7 @@ export default function OurStoryPage() {
           <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-24">
             <div>
               <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em]">
-                <span className="h-2 w-2 rounded-full bg-accent" /> Our Story
+                <span className="h-2 w-2 rounded-full bg-accent" /> About Us
               </p>
               <h1 className="max-w-xl text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">Less driving.{' '}<br /><span className="text-orange-300">More work</span>{' '}<br />on the block.</h1>
               <p className="mt-6 max-w-lg text-base leading-relaxed text-primary-foreground/80 sm:text-lg">
@@ -115,7 +135,7 @@ export default function OurStoryPage() {
               {story.map((item, index) => (
                 <details key={item.id} open={index === 0} className="group rounded-2xl border border-border bg-card transition-colors open:border-primary/30">
                   <summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 rounded-2xl p-5 font-bold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 [&::-webkit-details-marker]:hidden">
-                    <span className="text-xs font-semibold text-accent">0{index + 1}</span>
+                    <span className="text-xs font-semibold text-accent">{String(index + 1).padStart(2, '0')}</span>
                     <span className="flex-1 text-sm sm:text-base">{item.question}</span>
                     <ChevronRight size={18} aria-hidden="true" className="shrink-0 text-primary transition-transform group-open:rotate-90 motion-reduce:transition-none" />
                   </summary>
@@ -129,7 +149,8 @@ export default function OurStoryPage() {
             <div className="max-w-xl">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange-300">One neighborhood at a time</p>
               <h2 className="mt-3 text-2xl font-extrabold sm:text-3xl">A small start. A local focus.</h2>
-              <p className="mt-4 text-sm leading-relaxed text-white/75">Our US pilot starts with private service requests and human review. Coverage, provider availability, price, and timing require manual agreement. No online payments or automatic dispatch.</p>
+              <p className="mt-4 text-sm leading-relaxed text-white/75">Our US pilot starts with private service requests and human review. Coverage, provider availability, price, and timing require manual agreement. Online payments are not yet enabled, and dispatch remains manual.</p>
+              <p className="mt-4 text-sm leading-relaxed text-white/75">Stripe online payment and platform commission are required parts of the model we are building, with accepted quotes paid in full before service. Real payment launch depends on approved cancellation and refund rules, settled commission and processing-fee responsibility, and a tested payment integration.</p>
             </div>
             <div className="flex shrink-0 flex-col gap-3">
               <Link to="/join" className="inline-flex min-h-11 items-center justify-center gap-3 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300">

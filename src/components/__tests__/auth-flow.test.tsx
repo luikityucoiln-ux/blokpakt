@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { HelmetProvider } from '@dr.pogodin/react-helmet';
 import { createMemoryRouter, Outlet, RouterProvider } from 'react-router';
@@ -8,6 +8,7 @@ import type { Session, User } from '@supabase/supabase-js';
 import AuthProvider from '../AuthProvider';
 import RouteErrorPage from '../RouteErrorPage';
 import Header from '../../layouts/parts/Header';
+import Footer from '../../layouts/parts/Footer';
 import LoginPage from '../../pages/login';
 import AuthCallbackPage from '../../pages/auth-callback';
 
@@ -42,6 +43,7 @@ function show(path = '/login') {
       { path: '/login', element: <LoginPage /> },
       { path: '/auth/callback', element: <AuthCallbackPage /> },
       { path: '/book', element: <p>Guest booking</p> },
+      { path: '/roadmap', element: <p>Public roadmap</p> },
       { path: '/broken', lazy: async () => { throw new Error('Importing a module script failed.'); } },
     ],
   }], { initialEntries: [path] });
@@ -61,7 +63,7 @@ it('sends an email link with the current callback origin and never calls it a si
   });
   expect(await screen.findByRole('heading', { name: 'Check your inbox' })).toBeVisible();
   expect(screen.getByText(/You are not signed in yet/)).toBeVisible();
-  expect(screen.getByRole('link', { name: 'Log in' })).toBeVisible();
+  expect(screen.getByRole('link', { name: 'Sign in' })).toBeVisible();
 });
 
 it('shows mail errors without displaying success and permits retry', async () => {
@@ -100,7 +102,7 @@ it('exchanges a callback once in StrictMode, removes its code, and signs out', a
   expect(router.state.location.pathname).toBe('/login');
   expect(screen.getByRole('link', { name: 'My account' })).toBeVisible();
   await userEvent.setup().click(screen.getByRole('button', { name: 'Sign out of this browser' }));
-  expect(await screen.findByRole('heading', { name: 'Log in or get started' })).toBeVisible();
+  expect(await screen.findByRole('heading', { name: 'Sign in or get started' })).toBeVisible();
   expect(auth.signOut).toHaveBeenCalledExactlyOnceWith({ scope: 'local' });
 });
 
@@ -135,11 +137,42 @@ it('keeps guest booking available and closes the mobile menu on login navigation
   const router = show('/book');
   await user.click(screen.getByRole('button', { name: 'Toggle menu' }));
   expect(screen.getByRole('button', { name: 'Toggle menu' })).toHaveAttribute('aria-expanded', 'true');
-  await user.click(screen.getByRole('link', { name: 'Log in' }));
+  await user.click(screen.getByRole('link', { name: 'Sign in' }));
   expect(router.state.location.pathname).toBe('/login');
   expect(screen.getByRole('button', { name: 'Toggle menu' })).toHaveAttribute('aria-expanded', 'false');
   await user.click(screen.getByRole('link', { name: 'Continue without signing in' }));
   expect(router.state.location.pathname).toBe('/book');
+});
+
+it('labels desktop, mobile, sitemap and footer links About Us without changing their destination', async () => {
+  show('/book');
+  render(<Footer />);
+  expect(screen.getAllByRole('link', { name: 'About Us' })).toHaveLength(2);
+  const user = userEvent.setup();
+  await user.click(screen.getByRole('button', { name: 'Toggle menu' }));
+  await user.click(screen.getByRole('button', { name: /Master sitemap/ }));
+  const links = screen.getAllByRole('link', { name: /About Us/ });
+  expect(links).toHaveLength(5);
+  for (const link of links) expect(link).toHaveAttribute('href', '/our-story');
+  expect(screen.queryByRole('link', { name: /Our Story/ })).not.toBeInTheDocument();
+});
+
+it('makes the public roadmap discoverable and closes mobile navigation when selected', async () => {
+  const router = show('/book');
+  render(<Footer />);
+  expect(screen.getAllByRole('link', { name: 'Roadmap' })).toHaveLength(2);
+  const user = userEvent.setup();
+  await user.click(screen.getByRole('button', { name: 'Toggle menu' }));
+  await user.click(screen.getByRole('button', { name: /Master sitemap/ }));
+  const links = screen.getAllByRole('link', { name: 'Roadmap' });
+  expect(links).toHaveLength(5);
+  for (const link of links) expect(link).toHaveAttribute('href', '/roadmap');
+  const menu = document.getElementById('mobile-navigation');
+  if (!menu) throw new Error('Mobile navigation is missing.');
+  await user.click(within(menu).getAllByRole('link', { name: 'Roadmap' })[0]);
+  expect(router.state.location.pathname).toBe('/roadmap');
+  expect(screen.getByRole('button', { name: 'Toggle menu' })).toHaveAttribute('aria-expanded', 'false');
+  expect(screen.getByText('Public roadmap')).toBeVisible();
 });
 
 it('uses branded recovery for failed lazy imports and logs the underlying error', async () => {

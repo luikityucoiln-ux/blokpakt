@@ -66,6 +66,10 @@ export const routes: RouteObject[] = [
     lazy: async () => ({ Component: (await import('./pages/our-story')).default }),
   },
   {
+    path: '/roadmap',
+    lazy: async () => ({ Component: (await import('./pages/roadmap')).default }),
+  },
+  {
     path: '/completed',
     lazy: async () => ({ Component: (await import('./pages/completed')).default }),
   },
@@ -98,6 +102,7 @@ export type Path =
   | '/legal'
   | '/faq'
   | '/our-story'
+  | '/roadmap'
   | '/completed'
   | '/products';
 

@@ -63,7 +63,7 @@ async function fillRequest() {
 it('requires sign-in before loading private requests or a request form', async () => {
   auth.signedIn = false;
   show(<RequestServicePage />);
-  expect(screen.getByRole('link', { name: 'Log in with email' })).toHaveAttribute('href', '/login');
+  expect(screen.getByRole('link', { name: 'Sign in with email' })).toHaveAttribute('href', '/login');
   expect(api.loadRequestCatalog).not.toHaveBeenCalled();
   expect(api.listRequests).not.toHaveBeenCalled();
 });
@@ -111,7 +111,7 @@ it('keeps operator sign-in ahead of private records in the styled workspace', ()
   show(<OperationsPage />);
   expect(screen.getByRole('heading', { level: 1, name: 'Service request management' })).toBeVisible();
   expect(screen.getByText('Operator workspace')).toBeVisible();
-  expect(screen.getByRole('link', { name: 'Log in with email' })).toHaveAttribute('href', '/login');
+  expect(screen.getByRole('link', { name: 'Sign in with email' })).toHaveAttribute('href', '/login');
   expect(api.isPilotAdmin).not.toHaveBeenCalled();
   expect(api.listRequests).not.toHaveBeenCalled();
   expect(api.loadRequestCounts).not.toHaveBeenCalled();
@@ -153,7 +153,7 @@ it('removes private records on sign-out and does not reuse them for another acco
   auth.signedIn = false;
   view.rerender(<RequestsPage />);
   expect(screen.queryByText(/1 Example Street/)).not.toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Log in with email' })).toBeVisible();
+  expect(screen.getByRole('link', { name: 'Sign in with email' })).toBeVisible();
   auth.id = '11000000-0000-4000-8000-000000000002';
   auth.signedIn = true;
   api.listRequests.mockResolvedValue({ rows: [], total: 0 });

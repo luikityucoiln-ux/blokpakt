@@ -31,7 +31,7 @@ export function PilotAccess({ children }: { children: ReactNode }) {
     <h2 className="text-xl font-bold">Sign in to continue</h2>
     <p className="my-3 text-sm text-muted-foreground">Verify your email so your real service requests stay private. After signing in, choose Request service or My requests on your account page.</p>
     {auth.error && <p role="alert" className="mb-3 text-sm text-destructive">{auth.error}</p>}
-    <Link to="/login" className="inline-block rounded-xl bg-primary px-5 py-3 font-bold text-primary-foreground">Log in with email</Link>
+    <Link to="/login" className="inline-block rounded-xl bg-primary px-5 py-3 font-bold text-primary-foreground">Sign in with email</Link>
   </div>;
   return <div key={auth.user.id}>{children}</div>;
 }

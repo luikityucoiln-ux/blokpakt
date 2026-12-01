@@ -16,7 +16,8 @@ export default function Header() {
   const navLinks = [
     { label: 'How It Works', href: '/#how-it-works' },
     { label: 'Services', href: '/book' },
-    { label: 'Our Story', href: '/our-story' },
+    { label: 'About Us', href: '/our-story' },
+    { label: 'Roadmap', href: '/roadmap' },
     { label: 'FAQ', href: '/faq' },
     { label: pilot ? 'My Requests' : 'Track Job', href: pilot ? '/requests' : '/track' },
     { label: pilot ? 'Provider Demo' : 'Join as Provider', href: '/join' },
@@ -47,7 +48,8 @@ export default function Header() {
       label: '📚 Reference Pages',
       links: [
         { label: '📦 Products', href: '/products' },
-        { label: '📖 Our Story', href: '/our-story' },
+        { label: '📖 About Us', href: '/our-story' },
+        { label: 'Roadmap', href: '/roadmap' },
         { label: '❓ FAQs', href: '/faq' },
         { label: '⚖️ Legal', href: '/legal' },
       ],
@@ -109,7 +111,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-4 xl:gap-7">
+          <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-4 xl:gap-7">
             {navLinks.map((link) =>
               link.href.startsWith('/') && !link.href.startsWith('/#') ? (
                 <Link
@@ -135,16 +137,16 @@ export default function Header() {
           <div className="flex items-center gap-2 sm:gap-3">
             <Link to="/login" onClick={() => { setMobileOpen(false); setDemoOpen(false); }}
               className="inline-flex min-h-11 items-center gap-2 rounded-full border border-primary/15 bg-primary/5 px-3 py-2 text-sm font-semibold text-primary transition-colors hover:border-primary/30 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 sm:px-4">
-              <UserRound size={16} aria-hidden="true" />{user ? 'My account' : 'Log in'}
+              <UserRound size={16} aria-hidden="true" />{user ? 'My account' : 'Sign in'}
             </Link>
             <Link
               to="/book"
-              className="hidden min-h-11 items-center rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-accent/90 transition-colors lg:inline-flex"
+              className="hidden min-h-11 items-center rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-accent/90 transition-colors xl:inline-flex"
             >
               {liveRequestsEnabled ? 'Request Service' : 'Book Now'}
             </Link>
           <button
-            className="lg:hidden min-h-11 min-w-11 p-2 rounded-xl text-foreground/70 hover:bg-muted hover:text-foreground"
+            className="xl:hidden min-h-11 min-w-11 p-2 rounded-xl text-foreground/70 hover:bg-muted hover:text-foreground"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
@@ -158,7 +160,7 @@ export default function Header() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div id="mobile-navigation" className="lg:hidden border-t border-border bg-background px-4 py-4 space-y-1">
+        <div id="mobile-navigation" className="xl:hidden border-t border-border bg-background px-4 py-4 space-y-1">
           {navLinks.map((link) =>
             link.href.startsWith('/') && !link.href.startsWith('/#') ? (
               <Link

@@ -11,7 +11,10 @@ This file is the source of truth for product rules that must survive UI iteratio
   configuration on the deployed site.
 - The owner approved a US pilot and delegated the first launch scope: real
   requests, private customer records, and operator-led review, with manual quotes
-  and no online payments. The city/coverage and contractors are not established.
+  and no online payments currently enabled. Stripe payments and platform
+  commission are required business-model capabilities, subject to the launch
+  gates below.
+  The city/coverage and contractors are not established.
   Do not claim a live deployment before setup and real-account checks pass.
 - The connected booking, tracking, provider and add-on demo uses tab-scoped `sessionStorage`. Saved jobs, route acceptance, photos, and add-on decisions survive reloads in the same tab, but are not shared between devices or browser tabs.
 - The booking, tracking, field, and admin screens exist to validate the user experience, not to process real work.
@@ -34,6 +37,62 @@ This file is the source of truth for product rules that must survive UI iteratio
 - `VITE_ENABLE_LIVE_REQUESTS=true` switches `/book`, `/track`, and `/admin` to the
   pilot after deployment checks. Default false preserves the existing demo.
   Marketing prices/providers and other demo screens are not automatically made live.
+
+### Approved Quote and Payment Direction (Not Yet Implemented)
+
+- Blokpakt prices an agreed scope of service, not hours. A request does not
+  accept a quote, confirm a booking, or authorize a charge.
+- An operator manually coordinates coverage, provider availability, scope,
+  included work, exclusions, total price, and service date before quote acceptance.
+- The customer accepts the quote after that agreement. Stripe online payment,
+  with full payment before service, and platform commission are required
+  capabilities, not optional extras. They are not existing checkout or payment
+  guarantees.
+- The commission rate, customer/provider fee allocation, processing-fee
+  responsibility, and provider payout arrangements remain undecided. Do not
+  adopt the suggested 5% commission or 3%/3% split without owner approval.
+- Pricing examples are hypotheses, not evidence of optimal discount levels,
+  improved provider hourly income, or guaranteed profit. Commission less card
+  processing fees is not net profit; account for other payment and operating
+  costs before making profitability claims.
+- Scope or date changes must be coordinated manually. Changes and extra work
+  require a revised quote and explicit customer approval before work or
+  additional charges. Do not copy hourly duration packages or blanket permission
+  to charge unspecified amounts from another company's terms.
+- Cancellation and refund rules remain **undecided**. The owner must approve
+  them before real payments are enabled. Do not invent cancellation windows,
+  penalties, refund promises, or provider payout arrangements.
+- Launch requires approved commission and processing-fee allocation, implemented,
+  configured, and tested payment handling,
+  server-validated quote ownership and amounts, verified Stripe payment events,
+  and clear customer acceptance of the applicable terms. A story-page edit or
+  successful build is not evidence that payments work.
+- Keep live request behavior unchanged until that implementation is approved and
+  verified. Automatic dispatch remains outside the live pilot.
+
+### Maintaining Product Decisions
+
+The story explains product identity; this roadmap records product rules, and
+[AGENTS.md](AGENTS.md) tells AI collaborators how to apply them. Explicit owner
+decisions may change the rules. Update relevant documentation, UI, and tests
+together; distinguish current behavior from approved plans and unresolved
+policies. If sources conflict, ask the owner rather than silently choosing a
+policy or treating a competitor's model as Blokpakt's.
+
+### Public Growth Roadmap
+
+- `/roadmap` presents the starting product stage and future feature milestones
+  in a vertical timeline, with each funding target above its feature name.
+- This first version is manually maintained in source, not an administrative
+  editor or real-time dashboard. Funding amounts remain unset until approved.
+  Revenue, profit, and user counts have no connected data source; do not substitute
+  zeros or demo metrics for missing values.
+- Stage 00 means the starting product stage, not zero revenue or users.
+  Implemented request tools do not prove deployment, coverage, or customer use.
+- Online payments and commission remain required; provider tools and service
+  updates are future directions. Target attainment can help prioritize work but
+  must not imply automatic release, guaranteed earnings, or a delivery date.
+- Update public milestones only from approved decisions and verified evidence.
 
 ### Email Sign-In
 
@@ -96,7 +155,11 @@ The asset-light model does not require owned vehicles or AI. A 20% cost reductio
 
 1. Customers can browse Lawn Care, Gutter Cleaning, Pressure Washing, and Snow Removal.
 2. Each service has a solo rate and a street batch rate.
-3. The street batch rate unlocks when two or more homes on the same street book the same service.
+3. The owner adopted a 10% neighborhood discount from the solo service price for
+   eligible bookings. The intended grouping starts with two or more homes on the
+   same street booking the same service, but exact eligibility rules remain
+   undecided and must be approved before the offer launches. Two requests alone
+   do not establish eligibility; do not present automatic live discount unlocking.
 4. The UI must clearly show the savings between the solo rate and the street batch rate.
 5. Service details must show what is included and what is usually not included.
 
@@ -185,7 +248,9 @@ Do not trust price, Premium status, contractor eligibility, distance, review rat
 4. Add contractor coverage, distance queries, and Premium entitlement checks.
 5. Add booking, batch, and assignment workflows.
 6. Add reviews and required evidence validation.
-7. Add payments only after booking and routing are stable.
+7. Implement the required Stripe payment and platform-commission flow after the
+   operator-assisted quote/booking lifecycle is stable. Automated routing is not
+   a prerequisite; approved commercial policies and verified payment handling are.
 
 ## Prompt for Future Backend Work
 
