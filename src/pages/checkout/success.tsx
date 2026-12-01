@@ -67,7 +67,7 @@ export default function CheckoutSuccess() {
           <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-primary/10">
             <CheckCircle aria-hidden="true" className="size-8 text-primary" />
           </div>
-          <h1 className="mt-6 text-2xl font-extrabold text-foreground">{error ? 'Booking unavailable' : trackHref ? 'Demo booking saved' : 'Saving your booking...'}</h1>
+          <h1 className="mt-6 text-2xl font-extrabold text-foreground">{error ? 'Booking unavailable' : trackHref ? <>Your order is <span className="text-primary">CONFIRMED</span></> : 'Saving your booking...'}</h1>
           {error && <p role="alert" className="mt-2 text-sm text-destructive">{error}</p>}
           {trackHref && <p className="mt-2 text-sm text-muted-foreground">Saved in this browser tab for the demo. No payment was taken. Switch to the provider view to accept the route and complete the work.</p>}
           <div className="mt-6 space-y-3">

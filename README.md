@@ -36,6 +36,15 @@ revenue, or a guaranteed market size. The lesson from a small physical-product
 prototype is the process: observe, make, test, refine. Someone else's founder
 story and sales estimates are not Blokpakt's history.
 
+Our service-first plan is to bring similar neighborhood needs together, obtain
+clear provider quotes, and coordinate mutually agreed service dates manually.
+Test willingness to pay for coordination, with any fee, payer, and cancellation
+terms agreed in advance. Consider niche software only after recurring workflows
+and demand for self-service emerge; templates only after useful, repeatable
+results; and APIs or AI wrappers only with a clear buyer and problem. These are
+conditional future directions, not available products or launch commitments.
+The `/our-story` page explains this approach alongside the pilot limitations.
+
 For AI collaborators, read [AGENTS.md](./AGENTS.md) before proposing changes.
 Gemini CLI can import it through [GEMINI.md](./GEMINI.md); use `/memory show` to
 check loaded context. Other Gemini interfaces may need the story supplied

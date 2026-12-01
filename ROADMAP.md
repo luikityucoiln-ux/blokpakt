@@ -90,6 +90,20 @@ This file is the source of truth for product rules that must survive UI iteratio
 
 The asset-light model does not require owned vehicles or AI. A 20% cost reduction is a business target to validate in a pilot, not a measured result or a product guarantee. Live scheduling, provider identity/eligibility, secure photo storage, payments, and customer notifications remain backend work.
 
+### Service-First Validation
+
+- Start with one small area, one service, and a clear manual coordination offer:
+  group similar household needs, obtain clear provider quotes, and coordinate
+  dates agreed by both sides. This plan does not establish coverage or supply.
+- Test willingness to pay and measure coordination time and costs. Agree any
+  coordination fee, who pays it, and cancellation terms in advance; this does not
+  enable online payments or establish existing revenue.
+- Consider niche software only when workflows recur and customers want
+  self-service, reusable templates only after practical repeatable results, and
+  APIs or AI wrappers only with an identified buyer and a specific problem.
+- These are conditional future tools, not available products, launch commitments,
+  or a change from Blokpakt's home-services marketplace identity.
+
 ## Marketplace Rules
 
 ### Service and Batch Pricing
